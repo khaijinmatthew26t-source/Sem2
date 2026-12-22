@@ -1,6 +1,5 @@
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
-require("dotenv").config();
 
 exports.register = async (req, res) => {
   try {
@@ -28,13 +27,14 @@ exports.login = async (req, res) => {
 };
 
 exports.me = async (req, res) => {
-    try{
-        const user = await User.findById(req.user)
-        if(!user){
-            throw new Error("User not found!")
-        }
-        res.json(user)
-    }catch(err){
-        res.status(400).json({error: err.message})
+  try {
+    const user = await User.findById(req.user); // Notice you can use req.user here?
+    // It came from your auth middleware -> because you set req.user = user.
+    if (!user) {
+      throw new Error("User not found!");
     }
-}
+    res.json(user);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+};
