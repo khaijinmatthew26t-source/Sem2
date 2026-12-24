@@ -1,0 +1,11 @@
+opencollection: 1.0.0
+
+info:
+  name: Event Booking API
+
+request:
+  variables:
+  - name: baseUrl
+    value: http://localhost:3001
+
+bundled: false
