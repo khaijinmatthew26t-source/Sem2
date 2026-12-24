@@ -1,0 +1,29 @@
+meta {
+  name: Create venue without capacity (should fail)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/venues
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "No Capacity Hall",
+    "address": "2 Main Street",
+    "city": "Hat Yai"
+  }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("error mentions capacity", function () {
+    expect(res.getBody().error).to.include("capacity");
+  });
+}
