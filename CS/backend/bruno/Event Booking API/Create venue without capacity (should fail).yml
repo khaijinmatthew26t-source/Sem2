@@ -1,0 +1,23 @@
+info:
+  name: Create venue without capacity (should fail)
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:3001/venues
+  body:
+    type: json
+    data: |-
+      {
+        "name": "No hall found!",
+        "address": "No address found!",
+        "city": "No city found!"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

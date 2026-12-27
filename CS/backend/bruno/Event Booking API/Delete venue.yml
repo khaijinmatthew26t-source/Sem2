@@ -1,0 +1,16 @@
+info:
+  name: Delete venue
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:3001/venues/6b2d555faf55bb4860f58f81
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
