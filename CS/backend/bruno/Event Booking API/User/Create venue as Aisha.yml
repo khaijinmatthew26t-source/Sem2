@@ -1,0 +1,26 @@
+info:
+  name: Create venue as Aisha (403)
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:3001/venues
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Token Test Hall",
+        "address": "5 Test Road",
+        "city": "George Town",
+        "capacity": 100
+      }
+  auth:
+    type: bearer
+    token: "{{userToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
