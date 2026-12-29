@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
+const { Schema, model } = require("mongoose");
 
-const venueSchema = new mongoose.Schema({
+const venueSchema = new Schema({
   name: {
     type: String,
     required: true,
@@ -20,4 +20,4 @@ const venueSchema = new mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model("Venue", venueSchema);
+module.exports = model("Venue", venueSchema);
