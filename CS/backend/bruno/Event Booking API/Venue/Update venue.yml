@@ -1,0 +1,22 @@
+info:
+  name: Update venue
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3001/venues/6b33307686631b2bb0b5f5da
+  body:
+    type: json
+    data: |-
+      {
+        "capacity": 300
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

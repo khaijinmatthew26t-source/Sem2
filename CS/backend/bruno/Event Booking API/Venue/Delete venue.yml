@@ -1,11 +1,11 @@
 info:
-  name: Get venue by id
+  name: Delete venue
   type: http
-  seq: 3
+  seq: 5
 
 http:
-  method: GET
-  url: http://localhost:3001/venues/6b2d555faf55bb4860f58f81
+  method: DELETE
+  url: http://localhost:3001/venues/6b33307686631b2bb0b5f5da
   auth: inherit
 
 settings:

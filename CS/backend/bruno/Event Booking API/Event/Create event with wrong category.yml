@@ -1,0 +1,26 @@
+info:
+  name: Create event with wrong category
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: http://localhost:3001/events
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Event",
+        "category": "wrong category",
+        "date": "2027-01-01",
+        "price": 50,
+        "venue": "6b3334c6f97645abe698fde7"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

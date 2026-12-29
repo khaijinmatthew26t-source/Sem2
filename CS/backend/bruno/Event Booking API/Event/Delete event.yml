@@ -1,11 +1,11 @@
 info:
-  name: Delete venue
+  name: Delete event
   type: http
-  seq: 5
+  seq: 11
 
 http:
   method: DELETE
-  url: http://localhost:3001/venues/6b2d555faf55bb4860f58f81
+  url: http://localhost:3001/events/6b3335a2161e5650b04a09ab
   auth: inherit
 
 settings:

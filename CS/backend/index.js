@@ -1,21 +1,24 @@
-const express = require("express");   
+const express = require("express");
+const mongoose = require("mongoose");
+require("dotenv").config();
+
 const venue_route = require("./routes/venue_route");
-const mongoose = require(`mongoose`);
-require(`dotenv`).config();
+const event_route = require("./routes/event_route");
 
 const app = express();
-app.use(express.json());
-
 const PORT = 3001;
 
+app.use(express.json());
+
 app.use("/venues", venue_route);
+app.use("/events", event_route);
 
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {
     console.log("MongoDB Connected");
-    app.listen(PORT, () => {
-      console.log(`Server is running at http://localhost:${PORT}`);
-    });
+    app.listen(PORT, () =>
+      console.log(`Server is listening at http://localhost:${PORT}`),
+    );
   })
-  .catch((err) => console.log(err));
+  .catch((e) => console.log(e));
