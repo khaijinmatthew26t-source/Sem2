@@ -1,0 +1,30 @@
+info:
+  name: Create booking
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "http://localhost:3001/bookings"
+  body:
+    type: json
+    data: |-
+      {
+        "event": "{{eventId}}",
+        "tickets": 2
+      }
+  auth:
+    type: bearer
+    token: "{{userToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("bookingId", res.body._id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

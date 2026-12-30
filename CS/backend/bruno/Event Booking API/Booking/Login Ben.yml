@@ -1,0 +1,27 @@
+info:
+  name: Login Ben
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "http://localhost:3001/user/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "ben@example.com",
+        "password": "password123"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("benToken", res.body.token);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
