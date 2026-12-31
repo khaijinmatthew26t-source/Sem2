@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 const venue_route = require("./routes/venue_route");
 const event_route = require("./routes/event_route");
 const user_route = require("./routes/user_route");
@@ -7,6 +8,7 @@ const mongoose = require("mongoose");
 require("dotenv").config();
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 const PORT = 3001;
@@ -15,6 +17,10 @@ app.use("/venues", venue_route);
 app.use("/events", event_route);
 app.use("/user", user_route);
 app.use("/bookings", booking_route);
+
+app.use((req, res) => {
+  res.status(404).json({ error: "Route not found" });
+});
 
 mongoose
   .connect(process.env.MONGODB_URI)
