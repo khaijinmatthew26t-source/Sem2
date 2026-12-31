@@ -5,14 +5,16 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:3001/venues/6b33307686631b2bb0b5f5da
+  url: http://localhost:3001/venues/6b35e5089b14a6e7710c6985
   body:
     type: json
     data: |-
       {
         "capacity": 300
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

@@ -15,7 +15,9 @@ http:
         "city": "Kuala Lumpur",
         "capacity": 200
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

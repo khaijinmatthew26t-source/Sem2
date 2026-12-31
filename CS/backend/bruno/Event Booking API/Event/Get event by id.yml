@@ -6,7 +6,9 @@ info:
 http:
   method: GET
   url: http://localhost:3001/events/6b3335a2161e5650b04a09ab
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

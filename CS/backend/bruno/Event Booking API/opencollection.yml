@@ -14,9 +14,5 @@ config:
         password: ""
       bypassProxy: ""
 
-request:
-  auth:
-    type: bearer
-    token: "{{adminToken}}"
 bundled: false
 extensions: {}

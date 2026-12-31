@@ -14,9 +14,11 @@ http:
         "category": "Music",
         "date": "2027-05-01",
         "price": 30,
-        "venue": "6b3334c6f97645abe698fde7"
+        "venue": "6b35e5089b14a6e7710c6985"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

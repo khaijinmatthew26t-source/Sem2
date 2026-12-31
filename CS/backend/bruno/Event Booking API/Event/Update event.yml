@@ -5,14 +5,16 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:3001/events/6b3335a2161e5650b04a09ab
+  url: http://localhost:3001/events/6b35e57d9b14a6e7710c6987
   body:
     type: json
     data: |-
       {
         "price": 50
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

@@ -5,8 +5,10 @@ info:
 
 http:
   method: GET
-  url: http://localhost:3001/venues/6b33307686631b2bb0b5f5da
-  auth: inherit
+  url: http://localhost:3001/venues/6b35e5089b14a6e7710c6985
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

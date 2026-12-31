@@ -5,8 +5,10 @@ info:
 
 http:
   method: DELETE
-  url: http://localhost:3001/events/6b3335a2161e5650b04a09ab
-  auth: inherit
+  url: http://localhost:3001/events/6b35e57d9b14a6e7710c6987
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

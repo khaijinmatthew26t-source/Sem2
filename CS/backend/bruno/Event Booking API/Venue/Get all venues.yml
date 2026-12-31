@@ -6,7 +6,9 @@ info:
 http:
   method: GET
   url: http://localhost:3001/venues
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true
